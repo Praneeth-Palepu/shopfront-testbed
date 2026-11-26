@@ -4,6 +4,8 @@ A small but realistic e-commerce application, built as a **target for test autom
 features real shops have (search, cart, coupons, checkout, accounts, an admin area), a documented API,
 stable test hooks, and **switchable defects** so you can check whether a test suite really catches bugs.
 
+A hosted practice instance runs at https://softwaretesting.onlinemachinelearning.com (test mode on; data is reset by test runs, so do not rely on it).
+
 No real payments or emails exist. Do not put real personal data into it.
 
 ## Features
