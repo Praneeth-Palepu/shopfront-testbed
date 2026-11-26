@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Your orders{% endblock %}
+{% block content %}
+<h1>Your orders</h1>
+{% if not orders %}<p data-testid="orders-empty">You have no orders yet.</p>{% else %}
+<table data-testid="orders-table">
+  <thead><tr><th>Order</th><th>Status</th><th>Total</th></tr></thead>
+  <tbody>
+  {% for o in orders %}
+    <tr data-testid="order-row"><td><a href="/orders/{{ o.id }}" data-testid="order-link">#{{ o.id }}</a></td>
+    <td data-testid="order-status">{{ o.status }}</td><td data-testid="order-total">{{ o.total_cents|money }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}

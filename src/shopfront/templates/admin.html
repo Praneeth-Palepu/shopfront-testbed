@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+<h1>Admin</h1>
+<h2>Orders</h2>
+<table data-testid="admin-orders">
+  <thead><tr><th>Order</th><th>Total</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for o in orders %}
+    <tr data-testid="admin-order-row">
+      <td>#{{ o.id }}</td><td>{{ o.total_cents|money }}</td><td data-testid="admin-order-status">{{ o.status }}</td>
+      <td><form action="/admin/orders/{{ o.id }}/status" method="post" class="inline">
+        <select name="status" aria-label="Status for order {{ o.id }}">{% for s in statuses %}<option {{ 'selected' if s == o.status }}>{{ s }}</option>{% endfor %}</select>
+        <button type="submit" data-testid="admin-order-save">Save</button></form></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<h2>Products</h2>
+<table data-testid="admin-products">
+  <thead><tr><th>SKU</th><th>Name</th><th>Price</th><th>Stock</th></tr></thead>
+  <tbody>
+  {% for p in products %}
+    <tr data-testid="admin-product-row" data-sku="{{ p.sku }}">
+      <td>{{ p.sku }}</td><td>{{ p.name }}</td><td>{{ p.price_cents|money }}</td>
+      <td><form action="/admin/products/{{ p.id }}/stock" method="post" class="inline">
+        <input type="number" name="stock" value="{{ p.stock }}" min="0" aria-label="Stock for {{ p.name }}" data-testid="admin-stock-input">
+        <button type="submit" data-testid="admin-stock-save">Save</button></form></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<h2>Add product</h2>
+<form action="/admin/products" method="post" class="stack">
+  <label>SKU <input name="sku" data-testid="new-sku"></label>
+  <label>Name <input name="name" data-testid="new-name"></label>
+  <label>Category <input name="category" data-testid="new-category"></label>
+  <label>Price (dollars) <input name="price" type="number" step="0.01" data-testid="new-price"></label>
+  <label>Stock <input name="stock" type="number" value="0" data-testid="new-stock"></label>
+  <button type="submit" data-testid="new-save">Create product</button>
+</form>
+{% endblock %}

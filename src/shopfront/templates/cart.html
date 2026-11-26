@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Your cart{% endblock %}
+{% block content %}
+<h1>Your cart</h1>
+{% if not lines %}
+  <p data-testid="cart-empty">Your cart is empty.</p>
+  <p><a href="/">Continue shopping</a></p>
+{% else %}
+<table data-testid="cart-table">
+  <thead><tr><th>Product</th><th>Price</th><th>Quantity</th><th>Total</th></tr></thead>
+  <tbody>
+  {% for line in lines %}
+    <tr data-testid="cart-line" data-sku="{{ line.product.sku }}">
+      <td data-testid="line-name">{{ line.product.name }}</td>
+      <td data-testid="line-price">{{ line.product.price_cents|money }}</td>
+      <td>
+        <form action="/cart/update" method="post" class="inline">
+          <input type="hidden" name="product_id" value="{{ line.product.id }}">
+          <input type="number" name="quantity" value="{{ line.quantity }}" min="0" max="10" aria-label="Quantity for {{ line.product.name }}" data-testid="line-quantity">
+          <button type="submit" data-testid="line-update">Update</button>
+        </form>
+      </td>
+      <td data-testid="line-total">{{ line.line_total_cents|money }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<form action="/cart/coupon" method="post" class="coupon">
+  <label>Coupon code <input type="text" name="code" value="{{ code }}" data-testid="coupon-input"></label>
+  <button type="submit" data-testid="coupon-apply">Apply</button>
+</form>
+{% if coupon_error %}<p class="error" role="alert" data-testid="coupon-error">{{ coupon_error }}</p>{% endif %}
+{% include "_bill.html" %}
+<p><a class="button" href="/checkout" data-testid="go-to-checkout">Proceed to checkout</a></p>
+{% endif %}
+{% endblock %}

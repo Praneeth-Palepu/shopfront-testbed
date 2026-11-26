@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Shopfront{% endblock %} | Shopfront Testbed</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/" data-testid="brand">Shopfront</a>
+  <form class="search" action="/" method="get" role="search">
+    <input type="search" name="q" value="{{ q|default('') }}" placeholder="Search products" aria-label="Search products" data-testid="search-input">
+    <button type="submit" data-testid="search-button">Search</button>
+  </form>
+  <nav aria-label="Main">
+    <a href="/cart" data-testid="nav-cart">Cart (<span data-testid="cart-count">{{ cart_count }}</span>)</a>
+    {% if user %}
+      <a href="/orders" data-testid="nav-orders">Orders</a>
+      {% if user.is_admin %}<a href="/admin" data-testid="nav-admin">Admin</a>{% endif %}
+      <span class="who" data-testid="nav-user">{{ user.name }}</span>
+      <form action="/logout" method="post" class="inline"><button type="submit" data-testid="nav-logout">Log out</button></form>
+    {% else %}
+      <a href="/login" data-testid="nav-login">Log in</a>
+      <a href="/register" data-testid="nav-register">Register</a>
+    {% endif %}
+  </nav>
+</header>
+<main>
+  {% if flash %}<div class="flash" role="status" data-testid="flash">{{ flash }}</div>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+<footer>Shopfront Testbed: a practice shop for test automation. No real payments.</footer>
+</body>
+</html>

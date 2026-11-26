@@ -1,0 +1,7 @@
+<dl class="bill" data-testid="bill">
+  <dt>Subtotal</dt><dd data-testid="bill-subtotal">{{ bill.subtotal_cents|money }}</dd>
+  <dt>Discount</dt><dd data-testid="bill-discount">{{ ('-' ~ (bill.discount_cents|money)) if bill.discount_cents else (0|money) }}</dd>
+  <dt>Shipping</dt><dd data-testid="bill-shipping">{{ bill.shipping_cents|money }}</dd>
+  <dt>Tax</dt><dd data-testid="bill-tax">{{ bill.tax_cents|money }}</dd>
+  <dt>Total</dt><dd class="total" data-testid="bill-total">{{ bill.total_cents|money }}</dd>
+</dl>

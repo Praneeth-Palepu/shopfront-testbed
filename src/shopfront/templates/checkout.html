@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<h1>Checkout</h1>
+{% if error %}<p class="error" role="alert" data-testid="form-error">{{ error }}</p>{% endif %}
+{% include "_bill.html" %}
+<form action="/checkout" method="post" class="stack">
+  <h2>Shipping address</h2>
+  <label>Full name <input type="text" name="name" value="{{ form.get('name', '') }}" data-testid="ship-name"></label>
+  <label>Address <input type="text" name="address" value="{{ form.get('address', '') }}" data-testid="ship-address"></label>
+  <label>City <input type="text" name="city" value="{{ form.get('city', '') }}" data-testid="ship-city"></label>
+  <label>Postcode <input type="text" name="postcode" value="{{ form.get('postcode', '') }}" data-testid="ship-postcode"></label>
+  <h2>Payment</h2>
+  <label>Card number <input type="text" name="card_number" inputmode="numeric" autocomplete="off" data-testid="card-number"></label>
+  <p class="muted">Test cards: 4242 4242 4242 4242 pays, 4000 0000 0000 0002 is declined.</p>
+  <button type="submit" data-testid="place-order">Place order</button>
+</form>
+{% endblock %}

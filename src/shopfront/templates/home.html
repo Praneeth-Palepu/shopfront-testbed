@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Products{% endblock %}
+{% block content %}
+<h1>Products</h1>
+<form class="filters" action="/" method="get">
+  <input type="hidden" name="q" value="{{ q }}">
+  <label>Category
+    <select name="category" data-testid="category-filter">
+      <option value="">All</option>
+      {% for c in categories %}<option value="{{ c }}" {{ 'selected' if c == category }}>{{ c }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Sort by
+    <select name="sort" data-testid="sort-select">
+      {% for key, label in sort_options.items() %}<option value="{{ key }}" {{ 'selected' if key == sort }}>{{ label }}</option>{% endfor %}
+    </select>
+  </label>
+  <button type="submit" data-testid="apply-filters">Apply</button>
+</form>
+<p data-testid="result-count">{{ result.total }} product{{ '' if result.total == 1 else 's' }} found</p>
+{% if not result.items %}
+  <p data-testid="no-results">No products match your search.</p>
+{% endif %}
+<ul class="grid" data-testid="product-list">
+  {% for p in result.items %}
+  <li class="card" data-testid="product-card" data-sku="{{ p.sku }}">
+    <a href="/products/{{ p.id }}" data-testid="product-link"><h2 data-testid="product-name">{{ p.name }}</h2></a>
+    <p class="muted">{{ p.category }}</p>
+    <p class="price" data-testid="product-price">{{ p.price_cents|money }}</p>
+    <p class="muted" data-testid="product-stock">{{ 'In stock' if p.stock > 0 else 'Out of stock' }}</p>
+  </li>
+  {% endfor %}
+</ul>
+{% if result.pages > 1 %}
+<nav class="pager" aria-label="Pages">
+  {% for n in range(1, result.pages + 1) %}
+    <a href="/?q={{ q|urlencode }}&category={{ category|urlencode }}&sort={{ sort }}&page={{ n }}" data-testid="page-{{ n }}" {% if n == result.page %}aria-current="page"{% endif %}>{{ n }}</a>
+  {% endfor %}
+</nav>
+{% endif %}
+{% endblock %}

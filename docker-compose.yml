@@ -1,0 +1,16 @@
+services:
+  shopfront:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      SHOPFRONT_SECRET_KEY: ${SHOPFRONT_SECRET_KEY:-change-me}
+      # Set to 1 on a practice instance so test suites can call /api/v1/test/reset
+      SHOPFRONT_TEST_MODE: ${SHOPFRONT_TEST_MODE:-0}
+      # Comma separated defects to switch on, e.g. coupon_after_tax,slow_search
+      SHOPFRONT_BUGS: ${SHOPFRONT_BUGS:-}
+    volumes:
+      - shopfront-data:/data
+
+volumes:
+  shopfront-data:

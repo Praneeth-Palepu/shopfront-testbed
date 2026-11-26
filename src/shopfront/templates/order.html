@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Order #{{ order.id }}{% endblock %}
+{% block content %}
+<h1 data-testid="order-heading">Order #{{ order.id }}</h1>
+<p>Status: <strong data-testid="order-status">{{ order.status }}</strong></p>
+<table>
+  <thead><tr><th>Product</th><th>Price</th><th>Qty</th></tr></thead>
+  <tbody>
+  {% for i in order.items %}
+    <tr data-testid="order-item"><td>{{ i.product_name }}</td><td>{{ i.unit_price_cents|money }}</td><td>{{ i.quantity }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% set bill = {'subtotal_cents': order.subtotal_cents, 'discount_cents': order.discount_cents, 'shipping_cents': order.shipping_cents, 'tax_cents': order.tax_cents, 'total_cents': order.total_cents} %}
+{% include "_bill.html" %}
+<p>Ship to: {{ order.ship_name }}, {{ order.ship_address }}, {{ order.ship_city }} {{ order.ship_postcode }}</p>
+{% endblock %}
